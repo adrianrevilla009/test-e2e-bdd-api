@@ -6,6 +6,10 @@ Karate feature file (`src/test/resources/lab/orders.feature`) run by a JUnit 5 c
 
 Express the same four Orders scenarios as `../restassured` in Karate's DSL, so the request, status and body checks live in a readable feature file with no step code.
 
+## Requirements
+
+Java 21 and Maven 3.9+ (`pom.xml`: `karate-junit5` 1.5.1). No Docker or network service needed.
+
 ## Run it
 
 ```

@@ -6,6 +6,10 @@ Playwright Test specs (`tests/orders.spec.js`) against a dependency-free Node Or
 
 Run Playwright against a real HTTP service in a container, with the test-data and anti-flakiness habits a shared stack needs.
 
+## Requirements
+
+Docker with Compose v2 (image `node:22.11-alpine`), Node 22 and npm (`@playwright/test` 1.49.1).
+
 ## Run it
 
 ```
@@ -14,7 +18,19 @@ Run Playwright against a real HTTP service in a container, with the test-data an
 
 Expected: the script runs `docker compose up -d --wait`, `npm ci`, then `npx playwright test`, which should report 4 passed tests. It always runs `docker compose down -v` on exit. The API is published on `127.0.0.1:3000`.
 
-Not run end to end: Docker was not available when this README was written, so the stack and the specs have not been executed. The Node server and the specs were read against each other (the same four scenarios as the other folders) but not run.
+The Docker Compose path (`compose.yaml` healthcheck plus `run.sh`) has not been executed end to end, because Docker was not usable where this README was written. The specs themselves were run against `server.js` started directly (see below) and passed.
+
+### Run without Docker
+
+If Docker is not available, run the API directly and point the specs at it:
+
+```
+node server.js &                      # listens on port 3000
+npm ci
+API_URL=http://127.0.0.1:3000 npx playwright test
+```
+
+Checked this way, the four specs pass (`4 passed`). Stop the background `node` process afterwards.
 
 ## What it proves
 

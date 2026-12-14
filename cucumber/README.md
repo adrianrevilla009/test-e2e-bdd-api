@@ -6,6 +6,10 @@ Gherkin feature (`src/test/resources/lab/orders.feature`), Java step definitions
 
 Show Orders scenarios written in business wording ("When I place an order for 2 of "ABC"") and bound to code, so a non-developer can read what is covered.
 
+## Requirements
+
+Java 21 and Maven 3.9+ (`pom.xml`: Cucumber 7.20.1, JUnit Platform Suite 1.11.3, JUnit Jupiter 5.11.3). No Docker or network service needed.
+
 ## Run it
 
 ```

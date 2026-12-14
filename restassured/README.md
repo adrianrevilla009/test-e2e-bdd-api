@@ -6,6 +6,10 @@ Four REST Assured tests (`OrdersApiTest.java`) against an in-process Orders API 
 
 Cover the Orders API (create, fetch, reject invalid quantity, unknown id) with REST Assured and JUnit 5. The same four scenarios are repeated in `../karate` and `../cucumber` so the styles can be compared.
 
+## Requirements
+
+Java 21 and Maven 3.9+ (`pom.xml`: REST Assured 5.5.0, JUnit Jupiter 5.11.3). No Docker or network service needed.
+
 ## Run it
 
 ```
